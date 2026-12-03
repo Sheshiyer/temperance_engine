@@ -2,7 +2,7 @@
 
 # Temperance Engine
 
-A shared operating layer for your AI coding tools.
+A client- and flow-agnostic operator engine. Bring your client, keep your workflow, and select the modules your own profile needs.
 
 Built by [Thoughtseed Labs](https://github.com/Sheshiyer). Visual library (navy / gold / cyan, same as Manifest Zone): [docs/index.html](docs/index.html).
 
@@ -14,23 +14,27 @@ Built by [Thoughtseed Labs](https://github.com/Sheshiyer). Visual library (navy 
 ![Bun](https://img.shields.io/badge/runtime-Bun-f39b54?style=flat-square&labelColor=07090b)
 ![macOS Optional](https://img.shields.io/badge/voice-macOS_optional-65d9e8?style=flat-square&labelColor=07090b)
 
-Temperance Engine connects project context, reusable skills, structured workflows, model routing, and verification across your AI coding tools. Set up a configurable local operator runtime, choose the integrations you need, and keep control of approvals and changes.
+## Neutral engine v2 source preview
 
-This repository distributes the public installer and runtime components. Client surfaces and integrations depend on the options you select; private memory, private configurations, credentials, and voice packs are not bundled.
+The neutral engine provides composition, lifecycle, capability, adapter and receipt contracts. External workflows own their steps and decisions. Clients, Alchemy, routing and memory are selected through optional modules and profiles.
 
-Current product release: **0.8.0**, implementing the **v4 hand-in-glove**
-architecture. Noesis/Cambium remains an optional personal layer. Start with the
-[guided seven-step TUI](package/install-surface/docs/guided-onboarding.md), or
-use the [shared agent flow, health checks, and local logs](package/install-surface/docs/agent-operations.md).
-See the [release boundaries](CHANGELOG.md#080---2026-10-13) before enabling
-routing or long-context policies: this release does not claim qualified 1M
-sessions, durable checkpoint recovery, or a completed v1.1 clean-host milestone.
+`Sheshiyer/noesis-cambium` is a separate personalised consumer of a pinned engine version. Its infrastructure and policies are not engine defaults. The six organs are an optional public module pack.
+
+Start with the [neutral-engine guide](docs/generic-engine.md) and the no-profile check:
+
+```sh
+bun package/install-surface/src/composition/engine-cli.ts doctor --json
+```
+
+Requires Bun. This reports core availability without installing a client, workflow, router or memory service. The initial optional client targets are Codex CLI and Claude Code; platform and native callback qualification remain separate gates.
+
+**Release baseline remains 0.8.0.** This branch adds v2 source for review and does not qualify a new release, the v1.1 milestone, long-context operation or personal runtime adoption. Public launch is intended to follow engine acceptance; removal of the previously scheduled date remains an external operation until confirmed.
 
 The portable phase kernel and read-only Vestibule orientation handler in this review branch extend the existing public composition and lifecycle contracts. They have synthetic source fixtures; installation, real host callbacks and acceptance remain held. See the [capability and provenance matrix](docs/plans/2026-11-02-portable-capabilities.md). The other five concrete advisory organ adapters remain optional and unproved.
 
-Product Hunt launch scheduled for November 6, 2026, 12:01 AM PST.
+The installer material below describes explicitly selected v1 compatibility profiles. Read their dependencies before enabling them.
 
-<a href="https://www.producthunt.com/products/temperance-engine?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-temperance-engine" target="_blank" rel="noopener noreferrer"><img alt="Temperance Engine - A shared operating layer for your AI coding tools | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1301098&amp;theme=light&amp;t=1793589358027"></a>
+<a href="https://www.producthunt.com/products/temperance-engine?launch=temperance-engine"><img alt="Temperance Engine on Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1301098&amp;theme=light"></a>
 
 ---
 
@@ -74,7 +78,7 @@ and [exposed skill metadata](docs/plans/2026-11-02-claude-exposed-skills.json).
 These records describe a selected optional profile. They do not make its plugins
 portable defaults or prove that each tool ran in this session.
 
-## What It Installs
+## Optional v1 compatibility installation
 
 - PAI instruction templates for OpenCode, Cursor, and portable `AGENTS.md` use.
 - **OmniRoute agent routing** — the guided installer defaults to the OmniRoute dashboard handoff. OmniRoute owns live models, connections, combos, and failover. The separate legacy `temperance-route` adapter retains 9Router compatibility for existing setups; it is not the guided default.
@@ -102,7 +106,7 @@ portable defaults or prove that each tool ran in this session.
 | **GSD slash spine** | Optional `--with-spine` installs `/gsd:*` on Claude, Codex, OpenCode, and Grok, `/gsd:doctor`, `/gsd:goal`, skip-quiz mode-bind, and Manifest LCARS. GSD core stays external. |
 | **Manifest projection** | Local bridge `:8766` + LCARS `:5173`. Projection only — no approve/launch. |
 
-## Quick Start
+## Legacy profile quick start
 
 ```bash
 git clone https://github.com/Sheshiyer/temperance_engine.git
